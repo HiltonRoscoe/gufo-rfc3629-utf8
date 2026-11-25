@@ -1,0 +1,169 @@
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file together with cq/foundational-cq.ttl.
+# A negative is cq:form inconsistency or disjoint.
+<https://hiltonroscoe.com/ns/gufo/utf8#well-formedness-cq> a owl:Ontology ;
+    dc:title "gUFO-RFC 3629 UTF-8 well-formedness competency questions"@en ;
+    rdfs:comment "Positive questions are entailments. Negatives are an asserted disjointness or an inconsistency probe."@en .
+
+utf8:cq-one-octet-is-well-formed a cq:Question ;
+    cq:id "one-octet-is-well-formed" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX utf8: <https://hiltonroscoe.com/ns/gufo/utf8#>
+        ASK { utf8:octets0041 a utf8:WellFormedUtf8Sequence }
+        """ .
+
+utf8:cq-bom-is-three-octet a cq:Question ;
+    cq:id "bom-is-three-octet" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX utf8: <https://hiltonroscoe.com/ns/gufo/utf8#>
+        ASK { utf8:bom a utf8:ThreeOctetCharacter }
+        """ .
+
+utf8:cq-overlong-is-ill-formed a cq:Question ;
+    cq:id "overlong-is-ill-formed" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX utf8: <https://hiltonroscoe.com/ns/gufo/utf8#>
+        ASK { utf8:overlongNull a utf8:IllFormedUtf8Sequence }
+        """ .
+
+utf8:cq-cesu-is-ill-formed a cq:Question ;
+    cq:id "cesu-is-ill-formed" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX utf8: <https://hiltonroscoe.com/ns/gufo/utf8#>
+        ASK { utf8:cesuSupplementary a utf8:IllFormedUtf8Sequence }
+        """ .
+
+utf8:cq-five-octet-is-ill-formed a cq:Question ;
+    cq:id "five-octet-is-ill-formed" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX utf8: <https://hiltonroscoe.com/ns/gufo/utf8#>
+        ASK { utf8:fiveOctetSequence a utf8:IllFormedUtf8Sequence }
+        """ .
+
+utf8:cq-utf8-is-formal-language a cq:Question ;
+    cq:id "utf8-is-formal-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX utf8: <https://hiltonroscoe.com/ns/gufo/utf8#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { utf8:utf8 a markup:FormalLanguage }
+        """ .
+
+utf8:cq-rfc-defines-utf8 a cq:Question ;
+    cq:id "rfc-defines-utf8" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX utf8: <https://hiltonroscoe.com/ns/gufo/utf8#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { utf8:rfc3629 markup:defines utf8:utf8 }
+        """ .
+
+utf8:cq-rfc-is-normative-publication a cq:Question ;
+    cq:id "rfc-is-normative-publication" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX utf8: <https://hiltonroscoe.com/ns/gufo/utf8#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { utf8:rfc3629 a markup:NormativePublication }
+        """ .
+
+utf8:cq-rejection-is-must a cq:Question ;
+    cq:id "rejection-is-must" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX utf8: <https://hiltonroscoe.com/ns/gufo/utf8#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { utf8:invalidSequenceRejection markup:hasRequirementLevel markup:mustLevel }
+        """ .
+
+utf8:cq-non-initial-feff-is-must a cq:Question ;
+    cq:id "non-initial-feff-is-must" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX utf8: <https://hiltonroscoe.com/ns/gufo/utf8#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { utf8:nonInitialFeoffRule markup:hasRequirementLevel markup:mustLevel }
+        """ .
+
+utf8:cq-example-string-is-well-formed a cq:Question ;
+    cq:id "example-string-is-well-formed" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX utf8: <https://hiltonroscoe.com/ns/gufo/utf8#>
+        ASK { utf8:exampleNotIdentical a utf8:WellFormedUtf8Sequence }
+        """ .
+
+utf8:cq-charset-label a cq:Question ;
+    cq:id "charset-label" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX utf8: <https://hiltonroscoe.com/ns/gufo/utf8#>
+        ASK { utf8:utf8 utf8:charsetLabel "UTF-8" }
+        """ .
+
+utf8:cq-well-formed-disjoint-ill-formed a cq:Question ;
+    cq:id "well-formed-disjoint-ill-formed" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left utf8:WellFormedUtf8Sequence ;
+    cq:right utf8:IllFormedUtf8Sequence .
+
+utf8:cq-scalar-disjoint-surrogate a cq:Question ;
+    cq:id "scalar-disjoint-surrogate" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left utf8:UnicodeScalarValue ;
+    cq:right utf8:SurrogateCodePoint .
+
+utf8:cq-signature-disjoint-zero-width a cq:Question ;
+    cq:id "signature-disjoint-zero-width" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left utf8:SignatureReading ;
+    cq:right utf8:ZeroWidthReading .
+
+utf8:cq-not-both-well-formed-and-ill-formed a cq:Question ;
+    cq:id "not-both-well-formed-and-ill-formed" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/utf8#ill-formed-probe> a owl:Ontology .
+        utf8:probeBoth a utf8:WellFormedUtf8Sequence, utf8:IllFormedUtf8Sequence .
+        """ .

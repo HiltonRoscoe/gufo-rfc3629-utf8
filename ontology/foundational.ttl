@@ -1,0 +1,34 @@
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/utf8#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-RFC 3629 UTF-8 spine"@en ;
+    rdfs:comment """
+        Phase 1 spine of RFC 3629 (STD 63, November 2003). gUFO and markup are
+        imported. No other ontology is imported. No domain class is declared.
+        Domain classes are in ontology/well-formedness.ttl. Reference rows for
+        every incorporated document are in that module comment and in
+        docs/clause-map.md, before the axioms. Do not add a gufo:Kind of
+        gufo:Object to give the spine a class. Follow
+        gufo-harness/docs/gufo-use-rules.md for the gUFO stereotype of each class.
+        Do not paste specification text.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        BCP 14 requirement levels stay in
+        https://hiltonroscoe.com/ns/gufo/markup#requirement-levels, imported by
+        the well-formedness module and not by this spine.
+        utf8:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+utf8:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

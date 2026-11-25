@@ -1,0 +1,303 @@
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Reference rows, before any axiom. Queue edge is markup. The spine imports
+# gUFO and https://hiltonroscoe.com/ns/gufo/markup# only.
+#
+# T5, same construct, no owner axiom is false: BCP 14 requirement levels and
+# the IETF RFC publication subkind are markup's. This module imports
+# https://hiltonroscoe.com/ns/gufo/markup#requirement-levels and uses
+# markup:RequirementLevel, markup:hasRequirementLevel, and markup:IetfRfc.
+# It does not declare those classes again.
+#
+# T4 citations, no import, no classes of the cited document:
+# ISO/IEC 10646-1:2000, ISO/IEC 10646-2:2001, and Amendment 1:2002
+# (no local text). Unicode 4.0, April 2003, is the authoritative definition
+# of the encoding form and has no ontology here. RFC 2279 is the obsoleted
+# edition. RFC 2234 is the ABNF metalanguage; RFC 5234 is a later edition and
+# is not imported. RFC 2978 and RFC 2045 are the MIME registration citations.
+# UAX #15 (Unicode 4.0.0) is informative. CESU-8 (UTR 26) is informative.
+# US-ASCII (ANSI X3.4-1986) is the repertoire whose one-octet correspondence
+# this memo states. Bibliographic individuals are in ontology/references.ttl.
+# That file imports the citation vocabulary. This reasoned module does not.
+#
+# Particular, then stereotype, for every class declared below:
+# abstract individual + gufo:AbstractIndividualType:
+#   Utf8, UnicodeScalarValue, SurrogateCodePoint, OctetSequence,
+#   WellFormedUtf8Sequence, IllFormedUtf8Sequence, Utf8Character,
+#   OneOctetCharacter, TwoOctetCharacter, ThreeOctetCharacter,
+#   FourOctetCharacter, OverlongEncoding, SurrogateEncoding,
+#   OutOfRangeEncoding, Cesu8SupplementaryEncoding, WellFormednessConstraint,
+#   InvalidSequenceRejection, ScalarRangeConstraint, SurrogateExclusionConstraint,
+#   ShortestFormConstraint, ByteOrderMark, NonInitialFeoffRule.
+# situation + gufo:SituationType:
+#   SignatureReading, ZeroWidthReading, IllFormedSequenceViolation.
+# No class is a gufo:Kind of gufo:Object. No class is a relator.
+# No class is a quality. The conversion procedure is recorded, not a class.
+
+<https://hiltonroscoe.com/ns/gufo/utf8#well-formedness> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> ;
+    rdfs:label "UTF-8 well-formedness"@en ;
+    rdfs:comment """
+        Well-formedness constraints of RFC 3629 that OWL 2 DL can state.
+        The octet syntax that OWL cannot count is the SHACL shape
+        utf8:WellFormedOctetShape. The bit-distribution procedure that
+        converts a character number to octets is not axiomatized.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# The encoding form, and the character numbers it accepts
+# ---------------------------------------------------------------------------
+
+utf8:Utf8 a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "UTF-8"@en ;
+    skos:definition "The encoding form that pairs Unicode scalar values with octet sequences under the syntax of this memo. The publication that states the form is a separate object."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The rule-set, not an octet sequence."@en .
+
+utf8:UnicodeScalarValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith utf8:Utf8 ;
+    rdfs:label "Unicode scalar value"@en ;
+    skos:definition "A character number from U+0000 through U+10FFFF that is not reserved as a UTF-16 surrogate."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:SurrogateCodePoint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith utf8:UnicodeScalarValue , utf8:Utf8 ;
+    rdfs:label "surrogate code point"@en ;
+    skos:definition "A code point reserved for a UTF-16 surrogate. It is not a scalar value, and this encoding form does not encode it."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:codePoint a owl:DatatypeProperty ;
+    rdfs:label "code point"@en ;
+    skos:definition "The uppercase hexadecimal character number, with no U+ prefix."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( utf8:UnicodeScalarValue utf8:SurrogateCodePoint ) ] ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "3" .
+
+# ---------------------------------------------------------------------------
+# Octet sequences. Well-formed and ill-formed partition them.
+# ---------------------------------------------------------------------------
+
+utf8:OctetSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith utf8:Utf8 , utf8:UnicodeScalarValue , utf8:SurrogateCodePoint ;
+    owl:disjointUnionOf ( utf8:WellFormedUtf8Sequence utf8:IllFormedUtf8Sequence ) ;
+    rdfs:label "octet sequence"@en ;
+    skos:definition "A finite sequence of octets, named by the uppercase hexadecimal form of those octets. It is the byte string, not the character number a well-formed string may represent."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:WellFormedUtf8Sequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:OctetSequence ;
+    owl:disjointWith utf8:IllFormedUtf8Sequence ;
+    rdfs:label "well-formed UTF-8 sequence"@en ;
+    skos:definition "An octet sequence that matches the UTF-8 syntax. Each character uses one to four octets, in the shortest form, inside the scalar-value range, and never a surrogate."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:IllFormedUtf8Sequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:OctetSequence ;
+    rdfs:label "ill-formed UTF-8 sequence"@en ;
+    skos:definition "An octet sequence that does not match the UTF-8 syntax."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:hexOctets a owl:DatatypeProperty ;
+    rdfs:label "hexadecimal octets"@en ;
+    skos:definition "The uppercase hexadecimal lexical form of an octet sequence, two digits per octet, with no separators."@en ;
+    rdfs:domain utf8:OctetSequence ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "4" .
+
+utf8:Utf8Character a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:WellFormedUtf8Sequence ;
+    owl:disjointUnionOf ( utf8:OneOctetCharacter utf8:TwoOctetCharacter
+                          utf8:ThreeOctetCharacter utf8:FourOctetCharacter ) ;
+    rdfs:label "UTF-8 character"@en ;
+    skos:definition "The well-formed octet sequence of exactly one scalar value."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:OneOctetCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:Utf8Character ;
+    owl:disjointWith utf8:TwoOctetCharacter , utf8:ThreeOctetCharacter , utf8:FourOctetCharacter ;
+    rdfs:label "one-octet character"@en ;
+    skos:definition "A scalar value from U+0000 through U+007F, encoded as the single octet of that value."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:TwoOctetCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:Utf8Character ;
+    owl:disjointWith utf8:ThreeOctetCharacter , utf8:FourOctetCharacter ;
+    rdfs:label "two-octet character"@en ;
+    skos:definition "A scalar value encoded in the shortest two-octet form. The lead octet is not an overlong lead."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:ThreeOctetCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:Utf8Character ;
+    owl:disjointWith utf8:FourOctetCharacter ;
+    rdfs:label "three-octet character"@en ;
+    skos:definition "A scalar value encoded in the shortest three-octet form, excluding a surrogate."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:FourOctetCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:Utf8Character ;
+    rdfs:label "four-octet character"@en ;
+    skos:definition "A scalar value above U+FFFF encoded in four octets, and not above U+10FFFF."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:encodes a owl:ObjectProperty ;
+    rdfs:label "encodes"@en ;
+    skos:definition "Links one well-formed character encoding in the examples to the scalar value it represents. It does not compute the conversion for an arbitrary number."@en ;
+    rdfs:domain utf8:Utf8Character ;
+    rdfs:range utf8:UnicodeScalarValue ;
+    cov:clauseNumber "7" .
+
+# ---------------------------------------------------------------------------
+# Ill-formed classes the syntax separates
+# ---------------------------------------------------------------------------
+
+utf8:OverlongEncoding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:IllFormedUtf8Sequence ;
+    owl:disjointWith utf8:SurrogateEncoding , utf8:OutOfRangeEncoding ;
+    rdfs:label "overlong encoding"@en ;
+    skos:definition "An octet sequence that uses more octets than the shortest form of a scalar value. It is not well-formed."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:SurrogateEncoding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:IllFormedUtf8Sequence ;
+    owl:disjointWith utf8:OutOfRangeEncoding ;
+    rdfs:label "surrogate encoding"@en ;
+    skos:definition "An octet sequence whose bytes are the three-octet pattern of a surrogate code point. It is not well-formed."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:OutOfRangeEncoding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:IllFormedUtf8Sequence ;
+    rdfs:label "out-of-range encoding"@en ;
+    skos:definition "An octet sequence for a number above U+10FFFF, including a five-octet or six-octet sequence from the obsoleted form. It is not well-formed."@en ;
+    cov:clauseNumber "3" , "12" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:Cesu8SupplementaryEncoding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:IllFormedUtf8Sequence ;
+    rdfs:label "CESU-8 supplementary encoding"@en ;
+    skos:definition "A pair of three-octet surrogate patterns used for a character above U+FFFF by a compatibility scheme that encodes UTF-16 code units. That pair is not a well-formed sequence of the character."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The cited compatibility scheme is not this encoding form."@en .
+
+# ---------------------------------------------------------------------------
+# Constraints. The bit-fill procedure is not one of these classes.
+# ---------------------------------------------------------------------------
+
+utf8:WellFormednessConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    owl:disjointWith utf8:Utf8 , utf8:OctetSequence ;
+    rdfs:label "UTF-8 well-formedness constraint"@en ;
+    skos:definition "A rule of the UTF-8 syntax. The same rule applies to every octet sequence. The rule is not itself an octet sequence."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:InvalidSequenceRejection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:WellFormednessConstraint ,
+        [ a owl:Restriction ;
+          owl:onProperty markup:hasRequirementLevel ;
+          owl:hasValue markup:mustLevel ] ;
+    rdfs:label "invalid-sequence rejection"@en ;
+    skos:definition "A decoder must not accept an ill-formed octet sequence as a character. Overlong forms, surrogate encodings, and numbers above the scalar-value maximum are ill-formed."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Requirement level: absolute requirement, from the imported BCP 14 module."@en .
+
+utf8:ScalarRangeConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:WellFormednessConstraint ;
+    rdfs:label "scalar-value range"@en ;
+    skos:definition "Only character numbers from U+0000 through U+10FFFF are encoded. A number above that range has no well-formed sequence."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:SurrogateExclusionConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:WellFormednessConstraint ;
+    rdfs:label "surrogate exclusion"@en ;
+    skos:definition "Code points reserved for UTF-16 surrogates are not encoded. A sequence that would produce one is ill-formed."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:ShortestFormConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:WellFormednessConstraint ;
+    rdfs:label "shortest form"@en ;
+    skos:definition "Each scalar value has one well-formed octet sequence. A longer encoding of the same number is ill-formed."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:IllFormedSequenceViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "ill-formed sequence violation"@en ;
+    skos:definition "A situation in which an ill-formed octet sequence is presented where a well-formed UTF-8 sequence is required."@en ;
+    cov:clauseNumber "10" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en .
+
+# ---------------------------------------------------------------------------
+# U+FEFF. The octet identity is a three-octet character. The two readings
+# of that character are disjoint situations. Protocol-selection advice is
+# recorded; it quantifies over protocols this memo does not list.
+# ---------------------------------------------------------------------------
+
+utf8:ByteOrderMark a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:ThreeOctetCharacter ;
+    rdfs:label "UTF-8 byte order mark"@en ;
+    skos:definition "The three-octet sequence of U+FEFF. In this encoding form that sequence is EF BB BF. It is a well-formed character, not a second encoding form."@en ;
+    cov:clauseNumber "6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+utf8:SignatureReading a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    owl:disjointWith utf8:ZeroWidthReading ;
+    rdfs:label "signature reading"@en ;
+    skos:definition "A situation in which an initial U+FEFF is read as an encoding signature rather than as a zero-width no-break space."@en ;
+    cov:clauseNumber "6" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en .
+
+utf8:ZeroWidthReading a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "zero-width reading"@en ;
+    skos:definition "A situation in which U+FEFF is read as a zero-width no-break space."@en ;
+    cov:clauseNumber "6" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en .
+
+utf8:NonInitialFeoffRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ,
+        [ a owl:Restriction ;
+          owl:onProperty markup:hasRequirementLevel ;
+          owl:hasValue markup:mustLevel ] ;
+    owl:disjointWith utf8:OctetSequence , utf8:Utf8 ;
+    rdfs:label "non-initial U+FEFF rule"@en ;
+    skos:definition "A U+FEFF that is not the first character of a stream is read as a zero-width no-break space. It is not read as a signature. The two readings of one occurrence are disjoint."@en ;
+    cov:clauseNumber "6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The rule is not the octet sequence EF BB BF."@en .
+
+utf8:charsetLabel a owl:DatatypeProperty ;
+    rdfs:label "charset label"@en ;
+    skos:definition "The MIME charset parameter value that labels text encoded in this form. The label carries no version of the character repertoire."@en ;
+    rdfs:domain utf8:Utf8 ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "8" .
