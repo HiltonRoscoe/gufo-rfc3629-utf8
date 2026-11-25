@@ -1,0 +1,92 @@
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/utf8#clauses> a owl:Ontology ;
+    dc:title "gUFO-RFC 3629 UTF-8 clause manifest"@en ;
+    rdfs:comment "Leaves of RFC 3629. Numbers follow the pinned text, plus two recorded sub-leaves for the conversion procedure and the protocol advice. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+utf8:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ; cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "1 Introduction"@en .
+utf8:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ; cov:clauseTitle "Notational conventions"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "2 Notational conventions"@en .
+utf8:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ; cov:clauseTitle "UTF-8 definition"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "3 UTF-8 definition"@en .
+utf8:Clause-3-conversion a cov:Clause ;
+    cov:clauseNumber "3.conversion" ; cov:clauseTitle "Conversion algorithm"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "3 conversion algorithm"@en ;
+    rdfs:comment "Opening of clause 3 that states the bit-fill procedure. The parent leaf is utf8:Clause-3."@en .
+utf8:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ; cov:clauseTitle "Syntax of UTF-8 Byte Sequences"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4 Syntax of UTF-8 Byte Sequences"@en .
+utf8:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ; cov:clauseTitle "Versions of the standards"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5 Versions of the standards"@en .
+utf8:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ; cov:clauseTitle "Byte order mark (BOM)"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "6 Byte order mark (BOM)"@en .
+utf8:Clause-6-protocols a cov:Clause ;
+    cov:clauseNumber "6.protocols" ; cov:clauseTitle "Protocol advice"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "6 protocol advice"@en ;
+    rdfs:comment "Bullets of clause 6 that quantify over protocols. The parent leaf is utf8:Clause-6."@en .
+utf8:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ; cov:clauseTitle "Examples"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "7 Examples"@en .
+utf8:Clause-8 a cov:Clause ;
+    cov:clauseNumber "8" ; cov:clauseTitle "MIME registration"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "8 MIME registration"@en .
+utf8:Clause-9 a cov:Clause ;
+    cov:clauseNumber "9" ; cov:clauseTitle "IANA Considerations"@en ;
+    cov:isNormative false ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "9 IANA Considerations"@en .
+utf8:Clause-10 a cov:Clause ;
+    cov:clauseNumber "10" ; cov:clauseTitle "Security Considerations"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "10 Security Considerations"@en .
+utf8:Clause-11 a cov:Clause ;
+    cov:clauseNumber "11" ; cov:clauseTitle "Acknowledgements"@en ;
+    cov:isNormative false ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "11 Acknowledgements"@en .
+utf8:Clause-12 a cov:Clause ;
+    cov:clauseNumber "12" ; cov:clauseTitle "Changes from RFC 2279"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "12 Changes from RFC 2279"@en .
+utf8:Clause-13 a cov:Clause ;
+    cov:clauseNumber "13" ; cov:clauseTitle "Normative References"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "13 Normative References"@en .
+utf8:Clause-14 a cov:Clause ;
+    cov:clauseNumber "14" ; cov:clauseTitle "Informative References"@en ;
+    cov:isNormative false ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "14 Informative References"@en .
+utf8:Clause-15 a cov:Clause ;
+    cov:clauseNumber "15" ; cov:clauseTitle "URIs"@en ;
+    cov:isNormative false ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "15 URIs"@en .
+utf8:Clause-16 a cov:Clause ;
+    cov:clauseNumber "16" ; cov:clauseTitle "Intellectual Property Statement"@en ;
+    cov:isNormative false ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "16 Intellectual Property Statement"@en .
+utf8:Clause-17 a cov:Clause ;
+    cov:clauseNumber "17" ; cov:clauseTitle "Author's Address"@en ;
+    cov:isNormative false ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "17 Author's Address"@en .
+utf8:Clause-18 a cov:Clause ;
+    cov:clauseNumber "18" ; cov:clauseTitle "Full Copyright Statement"@en ;
+    cov:isNormative false ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "18 Full Copyright Statement"@en .

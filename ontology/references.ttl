@@ -1,0 +1,66 @@
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T4 citation records. citedEdition only. No modeledBy, so a different
+# modeled edition cannot be imported from this file. Not a reasoned module.
+# The spine does not import this file or the citation vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/utf8#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-RFC 3629 UTF-8 citations"@en ;
+    rdfs:comment "Bibliographic individuals for documents RFC 3629 incorporates. Edition labels are bibliographic facts."@en .
+
+utf8:isoIec10646 a markup:ReferencedPublication ;
+    cit:citedEdition "ISO/IEC 10646-1:2000, ISO/IEC 10646-2:2001, Amendment 1:2002" ;
+    rdfs:label "ISO/IEC 10646"@en ;
+    rdfs:comment "Character repertoire cited by RFC 3629. No local text and no ontology in this repository."@en .
+
+utf8:unicode40 a markup:ReferencedPublication ;
+    cit:citedEdition "Unicode 4.0, April 2003" ;
+    rdfs:label "Unicode 4.0"@en ;
+    rdfs:comment "Authoritative definition of the encoding form. The clause 4 grammar is this memo's syntax, checked by SHACL, and does not replace Unicode."@en .
+
+utf8:rfc2279 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 2279" ;
+    rdfs:label "RFC 2279"@en ;
+    rdfs:comment "Obsoleted edition. The range restriction and the exclusion of five-octet and six-octet sequences are the well-formedness of RFC 3629."@en .
+
+utf8:rfc2234 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 2234, November 1997" ;
+    rdfs:label "RFC 2234"@en ;
+    rdfs:comment "ABNF metalanguage of the clause 4 syntax. RFC 5234 is a later edition and is not imported."@en .
+
+utf8:rfc2119 a markup:ReferencedPublication ;
+    cit:citedEdition "BCP 14, RFC 2119" ;
+    rdfs:label "BCP 14"@en ;
+    rdfs:comment "Requirement levels are markup:RequirementLevel. This record names no ontology of that publication."@en .
+
+utf8:rfc2978 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 2978" ;
+    rdfs:label "RFC 2978"@en ;
+    rdfs:comment "IANA charset registration procedure cited by the MIME registration."@en .
+
+utf8:rfc2045 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 2045" ;
+    rdfs:label "RFC 2045"@en ;
+    rdfs:comment "MIME charset parameter cited by the registration. The label value is utf8:charsetLabel."@en .
+
+utf8:uax15 a markup:ReferencedPublication ;
+    cit:citedEdition "UAX #15, Unicode 4.0.0, April 2003" ;
+    rdfs:label "UAX #15"@en ;
+    rdfs:comment "Informative normalization citation. Canonical equivalence is not computed here."@en .
+
+utf8:cesu8 a markup:ReferencedPublication ;
+    cit:citedEdition "UTR #26, CESU-8" ;
+    rdfs:label "CESU-8"@en ;
+    rdfs:comment "Informative compatibility scheme. A supplementary pair from that scheme is ill-formed UTF-8. The scheme itself is not axiomatized."@en .
+
+utf8:usAscii a markup:ReferencedPublication ;
+    cit:citedEdition "ANSI X3.4-1986" ;
+    rdfs:label "US-ASCII"@en ;
+    rdfs:comment "Repertoire whose one-octet correspondence this memo states. No ASCII ontology is imported."@en .

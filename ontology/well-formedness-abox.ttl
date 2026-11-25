@@ -1,0 +1,76 @@
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/utf8#well-formedness-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/utf8#> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> ;
+    dc:title "gUFO-RFC 3629 UTF-8 well-formedness examples"@en ;
+    rdfs:comment "Examples of the clause 7 sequences and of sequences the syntax rejects. Hexadecimal forms are original lexical values, not a quotation of the memo."@en .
+
+utf8:utf8 a utf8:Utf8 ;
+    utf8:charsetLabel "UTF-8" ;
+    rdfs:label "UTF-8"@en .
+
+utf8:rfc3629 a markup:IetfRfc , markup:HostSpecification ;
+    markup:defines utf8:utf8 ;
+    rdfs:label "RFC 3629"@en ;
+    rdfs:comment "The Internet Standard that states this encoding form. November 2003. It obsoletes the earlier edition and does not import an ontology of that edition."@en .
+
+utf8:invalidSequenceRejection a utf8:InvalidSequenceRejection ;
+    rdfs:label "invalid-sequence rejection"@en .
+
+utf8:nonInitialFeoffRule a utf8:NonInitialFeoffRule ;
+    rdfs:label "non-initial U+FEFF rule"@en .
+
+utf8:sampleIllFormedViolation a utf8:IllFormedSequenceViolation ;
+    markup:violates utf8:invalidSequenceRejection ;
+    rdfs:label "sample ill-formed sequence"@en .
+
+# Scalar values. Separate individuals from the octet sequences.
+utf8:u0041 a utf8:UnicodeScalarValue ; utf8:codePoint "0041" ; rdfs:label "U+0041"@en .
+utf8:u002E a utf8:UnicodeScalarValue ; utf8:codePoint "002E" ; rdfs:label "U+002E"@en .
+utf8:u0080 a utf8:UnicodeScalarValue ; utf8:codePoint "0080" ; rdfs:label "U+0080"@en .
+utf8:u0391 a utf8:UnicodeScalarValue ; utf8:codePoint "0391" ; rdfs:label "U+0391"@en .
+utf8:u2262 a utf8:UnicodeScalarValue ; utf8:codePoint "2262" ; rdfs:label "U+2262"@en .
+utf8:uD55C a utf8:UnicodeScalarValue ; utf8:codePoint "D55C" ; rdfs:label "U+D55C"@en .
+utf8:uFEFF a utf8:UnicodeScalarValue ; utf8:codePoint "FEFF" ; rdfs:label "U+FEFF"@en .
+utf8:u233B4 a utf8:UnicodeScalarValue ; utf8:codePoint "233B4" ; rdfs:label "U+233B4"@en .
+utf8:u10FFFF a utf8:UnicodeScalarValue ; utf8:codePoint "10FFFF" ; rdfs:label "U+10FFFF"@en .
+utf8:uD800 a utf8:SurrogateCodePoint ; utf8:codePoint "D800" ; rdfs:label "U+D800"@en .
+
+# One character each.
+utf8:octets0041 a utf8:OneOctetCharacter ; utf8:hexOctets "41" ; utf8:encodes utf8:u0041 .
+utf8:octets002E a utf8:OneOctetCharacter ; utf8:hexOctets "2E" ; utf8:encodes utf8:u002E .
+utf8:octets0080 a utf8:TwoOctetCharacter ; utf8:hexOctets "C280" ; utf8:encodes utf8:u0080 .
+utf8:octets0391 a utf8:TwoOctetCharacter ; utf8:hexOctets "CE91" ; utf8:encodes utf8:u0391 .
+utf8:octets2262 a utf8:ThreeOctetCharacter ; utf8:hexOctets "E289A2" ; utf8:encodes utf8:u2262 .
+utf8:octetsD55C a utf8:ThreeOctetCharacter ; utf8:hexOctets "ED959C" ; utf8:encodes utf8:uD55C .
+utf8:bom a utf8:ByteOrderMark ; utf8:hexOctets "EFBBBF" ; utf8:encodes utf8:uFEFF ;
+    rdfs:label "UTF-8 BOM"@en .
+utf8:octets233B4 a utf8:FourOctetCharacter ; utf8:hexOctets "F0A38EB4" ; utf8:encodes utf8:u233B4 .
+utf8:octets10FFFF a utf8:FourOctetCharacter ; utf8:hexOctets "F48FBFBF" ; utf8:encodes utf8:u10FFFF .
+
+# Strings of more than one character, and the empty string. Not one character.
+utf8:emptySequence a utf8:WellFormedUtf8Sequence ; utf8:hexOctets "" ;
+    rdfs:label "empty UTF-8 string"@en .
+utf8:exampleNotIdentical a utf8:WellFormedUtf8Sequence ; utf8:hexOctets "41E289A2CE912E" ;
+    rdfs:label "example of four characters"@en .
+utf8:exampleWithBom a utf8:WellFormedUtf8Sequence ; utf8:hexOctets "EFBBBFF0A38EB4" ;
+    rdfs:label "example with a leading BOM"@en .
+
+# Rejected sequences. Not linked to a scalar value.
+utf8:overlongNull a utf8:OverlongEncoding ; utf8:hexOctets "C080" ;
+    rdfs:label "overlong U+0000"@en .
+utf8:surrogateOctets a utf8:SurrogateEncoding ; utf8:hexOctets "EDA080" ;
+    rdfs:label "surrogate octet pattern"@en .
+utf8:cesuSupplementary a utf8:Cesu8SupplementaryEncoding ; utf8:hexOctets "EDA18CEDBEB4" ;
+    rdfs:label "CESU-8 supplementary pair"@en .
+utf8:aboveScalarMax a utf8:OutOfRangeEncoding ; utf8:hexOctets "F4908080" ;
+    rdfs:label "above U+10FFFF"@en .
+utf8:fiveOctetSequence a utf8:OutOfRangeEncoding ; utf8:hexOctets "F580808080" ;
+    rdfs:label "five-octet sequence"@en .

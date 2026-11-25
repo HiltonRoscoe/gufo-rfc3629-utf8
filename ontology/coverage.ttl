@@ -1,0 +1,85 @@
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/utf8#coverage> a owl:Ontology ;
+    dc:title "gUFO-RFC 3629 UTF-8 clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+utf8:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The introduction names the ASCII range and the octets the syntax excludes. Those bounds are the clause 4 shape." ;
+    rdfs:label "1 coverage"@en .
+utf8:Coverage-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section adopts the BCP 14 key words. The five levels are markup:RequirementLevel in the imported requirement-levels module. This ontology does not declare a second set of levels." ;
+    rdfs:label "2 coverage"@en .
+utf8:Coverage-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3" ; cov:status "encoded" ; cov:addressedBy utf8:InvalidSequenceRejection ;
+    rdfs:label "3 coverage"@en .
+utf8:Coverage-3-conversion a cov:ClauseCoverage ;
+    cov:clauseNumber "3.conversion" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The bit-fill procedure that turns a character number into octets is a calculation. OWL and SHACL do not compute it. The well-formed results of that procedure are the classes of clause 3 and the shape of clause 4. The ISO/IEC 10646 text the procedure cites is not in this repository." ;
+    rdfs:label "3 conversion coverage"@en .
+utf8:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ; cov:status "shacl-encoded" ; cov:shaclValidatedBy utf8:WellFormedOctetShape ;
+    rdfs:label "4 coverage"@en .
+utf8:Coverage-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Which characters each edition of ISO/IEC 10646 and Unicode assigned is the repertoire of those cited standards. It is not an octet-sequence rule of this encoding form." ;
+    rdfs:label "5 coverage"@en .
+utf8:Coverage-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "6" ; cov:status "encoded" ; cov:addressedBy utf8:ByteOrderMark ;
+    rdfs:label "6 coverage"@en .
+utf8:Coverage-6-protocols a cov:ClauseCoverage ;
+    cov:clauseNumber "6.protocols" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The remaining bullets, including the requirement that applies only when a protocol forbids a signature, quantify over protocols and protocol elements this memo does not list. There is no closed set of those protocols to classify. The octet identity of U+FEFF and the reading of a non-initial occurrence are utf8:ByteOrderMark and utf8:NonInitialFeoffRule." ;
+    rdfs:label "6 protocol coverage"@en .
+utf8:Coverage-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "7" ; cov:status "encoded" ; cov:addressedBy utf8:exampleNotIdentical ;
+    rdfs:label "7 coverage"@en .
+utf8:Coverage-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "8" ; cov:status "encoded" ; cov:addressedBy utf8:charsetLabel ;
+    rdfs:label "8 coverage"@en .
+utf8:Coverage-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "9" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section points at the IANA charset registry. The label value is utf8:charsetLabel." ;
+    rdfs:label "9 coverage"@en .
+utf8:Coverage-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "10" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The security consequences of accepting an ill-formed sequence are the invalid-sequence rejection of clause 3. Canonical equivalence is UAX #15, cited in ontology/references.ttl, and needs Unicode character data that is not in this repository." ;
+    rdfs:label "10 coverage"@en .
+utf8:Coverage-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "11" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Acknowledgements name people. They state no octet constraint." ;
+    rdfs:label "11 coverage"@en .
+utf8:Coverage-12 a cov:ClauseCoverage ;
+    cov:clauseNumber "12" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section restates the history of the earlier edition. The prohibition on accepting an invalid sequence is utf8:InvalidSequenceRejection, and a five-octet or six-octet sequence fails utf8:WellFormedOctetShape." ;
+    rdfs:label "12 coverage"@en .
+utf8:Coverage-13 a cov:ClauseCoverage ;
+    cov:clauseNumber "13" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The bibliography names ISO/IEC 10646 and Unicode, which have no ontology in this repository, and BCP 14, which is the imported requirement-levels module." ;
+    rdfs:label "13 coverage"@en .
+utf8:Coverage-14 a cov:ClauseCoverage ;
+    cov:clauseNumber "14" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RFC 2234 is the ABNF metalanguage of the syntax checked by utf8:WellFormedOctetShape. This module does not import an ABNF ontology. RFC 5234 is a later edition of that metalanguage." ;
+    rdfs:label "14 coverage"@en .
+utf8:Coverage-15 a cov:ClauseCoverage ;
+    cov:clauseNumber "15" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The URI section of the memo states no octet constraint." ;
+    rdfs:label "15 coverage"@en .
+utf8:Coverage-16 a cov:ClauseCoverage ;
+    cov:clauseNumber "16" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The intellectual-property statement states no octet constraint." ;
+    rdfs:label "16 coverage"@en .
+utf8:Coverage-17 a cov:ClauseCoverage ;
+    cov:clauseNumber "17" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The author's address states no octet constraint." ;
+    rdfs:label "17 coverage"@en .
+utf8:Coverage-18 a cov:ClauseCoverage ;
+    cov:clauseNumber "18" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The copyright statement states no octet constraint." ;
+    rdfs:label "18 coverage"@en .

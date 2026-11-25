@@ -1,0 +1,98 @@
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Lexical constraints the reasoner does not compute. Patterns are the
+# uppercase hexadecimal forms of the syntax in clause 4, the scalar-value
+# range, and the three-octet identity of U+FEFF. They are Java regular
+# expressions matched against the whole literal.
+
+utf8:WellFormedOctetShape a sh:NodeShape ;
+    sh:name "well-formed UTF-8 octets" ;
+    sh:targetClass utf8:WellFormedUtf8Sequence , utf8:Utf8Character ,
+        utf8:OneOctetCharacter , utf8:TwoOctetCharacter ,
+        utf8:ThreeOctetCharacter , utf8:FourOctetCharacter , utf8:ByteOrderMark ;
+    sh:property [
+        sh:path utf8:hexOctets ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^(?:[0-7][0-9A-F]|(?:C[2-9A-F]|D[0-9A-F])[89AB][0-9A-F]|E0[AB][0-9A-F][89AB][0-9A-F]|E[1-9A-C](?:[89AB][0-9A-F]){2}|ED[89][0-9A-F][89AB][0-9A-F]|E[EF](?:[89AB][0-9A-F]){2}|F0(?:9[0-9A-F]|[AB][0-9A-F])(?:[89AB][0-9A-F]){2}|F[1-3](?:[89AB][0-9A-F]){3}|F48[0-9A-F](?:[89AB][0-9A-F]){2})*$"
+    ] .
+
+utf8:OneOctetShape a sh:NodeShape ;
+    sh:name "one octet" ;
+    sh:targetClass utf8:OneOctetCharacter ;
+    sh:property [
+        sh:path utf8:hexOctets ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^[0-7][0-9A-F]$"
+    ] .
+
+utf8:TwoOctetShape a sh:NodeShape ;
+    sh:name "two octets, shortest form" ;
+    sh:targetClass utf8:TwoOctetCharacter ;
+    sh:property [
+        sh:path utf8:hexOctets ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^(?:C[2-9A-F]|D[0-9A-F])[89AB][0-9A-F]$"
+    ] .
+
+utf8:ThreeOctetShape a sh:NodeShape ;
+    sh:name "three octets, no surrogate" ;
+    sh:targetClass utf8:ThreeOctetCharacter , utf8:ByteOrderMark ;
+    sh:property [
+        sh:path utf8:hexOctets ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^(?:E0[AB][0-9A-F][89AB][0-9A-F]|E[1-9A-C](?:[89AB][0-9A-F]){2}|ED[89][0-9A-F][89AB][0-9A-F]|E[EF](?:[89AB][0-9A-F]){2})$"
+    ] .
+
+utf8:FourOctetShape a sh:NodeShape ;
+    sh:name "four octets, through U+10FFFF" ;
+    sh:targetClass utf8:FourOctetCharacter ;
+    sh:property [
+        sh:path utf8:hexOctets ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^(?:F0(?:9[0-9A-F]|[AB][0-9A-F])(?:[89AB][0-9A-F]){2}|F[1-3](?:[89AB][0-9A-F]){3}|F48[0-9A-F](?:[89AB][0-9A-F]){2})$"
+    ] .
+
+utf8:ByteOrderMarkShape a sh:NodeShape ;
+    sh:name "EF BB BF" ;
+    sh:targetClass utf8:ByteOrderMark ;
+    sh:property [
+        sh:path utf8:hexOctets ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^EFBBBF$"
+    ] .
+
+utf8:ScalarValueShape a sh:NodeShape ;
+    sh:name "scalar value range" ;
+    sh:targetClass utf8:UnicodeScalarValue ;
+    sh:property [
+        sh:path utf8:codePoint ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^(?:[0-9A-C][0-9A-F]{3}|D[0-7][0-9A-F]{2}|[EF][0-9A-F]{3}|[1-9A-F][0-9A-F]{4}|10[0-9A-E][0-9A-F]{3}|10F[0-9A-E][0-9A-F]{2}|10FF[0-9A-E][0-9A-F]|10FFF[0-9A-F])$"
+    ] .
+
+utf8:SurrogateCodePointShape a sh:NodeShape ;
+    sh:name "surrogate code point" ;
+    sh:targetClass utf8:SurrogateCodePoint ;
+    sh:property [
+        sh:path utf8:codePoint ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^D[89A-F][0-9A-F]{2}$"
+    ] .
