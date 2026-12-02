@@ -1,0 +1,16 @@
+context Utf8Acceptance /* Shallow context for RFC 3629 clause 3. OctetSequence is the set of utf8:OctetSequence individuals. wellFormed is the subset the syntax admits. Phase is machine state and is not a gUFO class. The bit-fill procedure is not a formula of this context. The well-formedness module does not import this file. */
+
+sets
+  OctetSequence /* Individuals of an octet sequence. The class stays in the well-formedness module. */
+  Phase /* Acceptance phase. Not an OWL class. */
+
+constants
+  wellFormed /* Sequences the syntax admits. The ill-formed subclasses stay in OWL. */
+  pending
+  accepted
+
+axioms
+  @wellFormedSubset wellFormed⊆OctetSequence /* The accept guard quantifies over this subset and adds no ill-formed member. */
+  @phases partition(Phase,{pending},{accepted}) /* A sequence is not yet accepted, or it has been accepted as a character. */
+
+end

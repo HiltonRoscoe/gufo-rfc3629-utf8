@@ -1,0 +1,277 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+
+# Sentences of RFC 3629 that this refinement does not put in a machine.
+# Not part of the reasoned ontology. The well-formedness module does not
+# import this document or the vocabulary. Sentences discharged by
+# eventb/invalid-sequence/ and eventb/feoff-reading/ are not repeated.
+
+<https://hiltonroscoe.com/ns/gufo/utf8#behavioral-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "RFC 3629 Event-B sentences left out of the machines"@en ;
+    rdfs:comment "Classification, shape, undetermined readings, citations, and the bit procedures whose formulas the Event-B fragment rejects."@en .
+
+utf8:EventB-ascii a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:OneOctetCharacter ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#OneOctetCharacter; class: Classification; claim: functional utf8:encodes. A scalar from U+0000 through U+007F is the single octet of that value, and an octet in that range stands only for that scalar. The correspondence is part of the individual."@en ;
+    rdfs:label "ASCII correspondence Event-B coverage"@en .
+
+utf8:EventB-lexicographic a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:Utf8Character ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#Utf8Character; class: Classification; claim: functional utf8:encodes. Byte-value order of well-formed sequences agrees with order of character numbers. That is a property of the encoding, not a sort event."@en ;
+    rdfs:label "lexicographic order Event-B coverage"@en .
+
+utf8:EventB-syntax-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:WellFormedUtf8Sequence ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#WellFormedUtf8Sequence; class: Shape; claim: order of the octets of one UTF-8 character. The lead octet states the length, the continuation octets follow it, and the values C0, C1, and F5 through FF do not occur. The shape is not a phase. utf8:WellFormedOctetShape checks it."@en ;
+    rdfs:label "UTF-8 syntax shape Event-B coverage"@en .
+
+utf8:EventB-round-trip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The introduction says round-trip conversion with other encoding forms is easy and does not state a before-state or a single after-state."@en ;
+    rdfs:label "round-trip Event-B coverage"@en .
+
+utf8:EventB-boyer-moore a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The introduction says a search algorithm can be used on UTF-8 data. It does not require a search and does not name an after-state."@en ;
+    rdfs:label "search Event-B coverage"@en .
+
+utf8:EventB-recognition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Recognition of a UTF-8 string is described as probable and diminishing with length. The edition does not choose a single after-state."@en ;
+    rdfs:label "recognition Event-B coverage"@en .
+
+utf8:EventB-bcp14 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject markup:RequirementLevel ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/markup#RequirementLevel; class: Classification; claim: enumeration of the five BCP 14 levels. The well-formedness module imports the requirement-levels module. This ontology does not declare a second set of levels."@en ;
+    rdfs:label "BCP 14 Event-B coverage"@en .
+
+utf8:EventB-notation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:UnicodeScalarValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#UnicodeScalarValue; class: Classification; claim: functional utf8:codePoint. The U+ notation names the character number of a scalar or a surrogate. The number is part of the individual."@en ;
+    rdfs:label "U+ notation Event-B coverage"@en .
+
+utf8:EventB-scalar-range a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "10" ;
+    ebcov:clauseNumber "12" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:ScalarRangeConstraint ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#ScalarRangeConstraint; class: Classification; claim: subclass utf8:WellFormednessConstraint. Only character numbers from U+0000 through U+10FFFF are encoded. A number above that range has no well-formed sequence. The security note about five-octet and six-octet sequences is the same bound."@en ;
+    rdfs:label "scalar range Event-B coverage"@en .
+
+utf8:EventB-lengths a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:Utf8Character ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#Utf8Character; class: Classification; claim: disjoint union of the one-octet, two-octet, three-octet, and four-octet characters. The table rows are mutually exclusive. Each character is one of those four classes."@en ;
+    rdfs:label "octet-length partition Event-B coverage"@en .
+
+utf8:EventB-shortest a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:ShortestFormConstraint ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#Utf8Character; class: Classification; claim: functional utf8:encodes. Each scalar value has one well-formed octet sequence. A longer encoding of the same number is not that character."@en ;
+    rdfs:label "shortest form Event-B coverage"@en .
+
+utf8:EventB-surrogate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:SurrogateCodePoint ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#SurrogateCodePoint; class: Classification; claim: disjoint utf8:UnicodeScalarValue. Code points reserved for UTF-16 surrogates are not scalar values, and a sequence of that pattern is ill-formed. utf8:SurrogateExclusionConstraint stays a constraint."@en ;
+    rdfs:label "surrogate exclusion Event-B coverage"@en .
+
+utf8:EventB-ill-formed-kinds a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "10" ;
+    ebcov:clauseNumber "12" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:IllFormedUtf8Sequence ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#IllFormedUtf8Sequence; class: Classification; claim: utf8:OverlongEncoding, utf8:SurrogateEncoding, utf8:OutOfRangeEncoding, and utf8:Cesu8SupplementaryEncoding are subclasses of this class. Those patterns are not characters. The acceptance machine does not re-encode them as a second enumeration."@en ;
+    rdfs:label "ill-formed kinds Event-B coverage"@en .
+
+utf8:EventB-rejection-class a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:InvalidSequenceRejection ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#InvalidSequenceRejection; class: Classification; claim: subclass markup:Constraint. The prohibition is one rule for every octet sequence, at requirement level must. The acceptance guard is the machine. This row does not reclassify the constraint as an event."@en ;
+    rdfs:label "rejection constraint Event-B coverage"@en .
+
+utf8:EventB-violation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:IllFormedSequenceViolation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#IllFormedSequenceViolation; class: Classification; claim: subclass markup:Violation. Presenting an ill-formed sequence where a well-formed sequence is required is a situation. The situation type is not a phase."@en ;
+    rdfs:label "ill-formed violation Event-B coverage"@en .
+
+utf8:EventB-utf16 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. Encoding from UTF-16 data requires a decode of UTF-16 code units before the UTF-8 procedure. The closure of https://hiltonroscoe.com/ns/gufo/utf8#well-formedness is that document, http://purl.org/nemo/gufo#, https://hiltonroscoe.com/ns/gufo/markup#, and https://hiltonroscoe.com/ns/gufo/markup#requirement-levels. None of those documents declares a UTF-16 carrier."@en ;
+    rdfs:label "UTF-16 prelude Event-B coverage"@en .
+
+utf8:EventB-cesu a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:Cesu8SupplementaryEncoding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#Cesu8SupplementaryEncoding; class: Classification; claim: subclass utf8:IllFormedUtf8Sequence. A supplementary pair from the cited compatibility scheme is not a well-formed sequence of the character. The scheme itself is a citation and is not axiomatized."@en ;
+    rdfs:label "CESU-8 Event-B coverage"@en .
+
+utf8:EventB-encode-count a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "3.conversion" ;
+    ebcov:status "recorded" ;
+    ebcov:subject utf8:UnicodeScalarValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#UnicodeScalarValue; class: Transition; claim: a scalar in range, then the unique row of the octet-count table. The formula is rejected: this family's Event-B fragment has no integer operators, so the range bounds cannot be written. The four length classes stay the disjoint union."@en ;
+    rdfs:label "encode octet count Event-B coverage"@en .
+
+utf8:EventB-encode-template a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "3.conversion" ;
+    ebcov:status "recorded" ;
+    ebcov:subject utf8:Utf8Character ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#Utf8Character; class: Transition; claim: the chosen row, then the high-order bits of each octet. The formula is rejected: this family's Event-B fragment has no bit operators. The syntax shape stays SHACL."@en ;
+    rdfs:label "encode template Event-B coverage"@en .
+
+utf8:EventB-encode-fill a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "3.conversion" ;
+    ebcov:status "recorded" ;
+    ebcov:subject utf8:Utf8Character ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#Utf8Character; class: Transition; claim: the prepared octets, then the payload bits copied from the character number. The formula is rejected: this family's Event-B fragment has no bit or integer operators. utf8:encodes stays the functional link and does not compute the copy."@en ;
+    rdfs:label "encode bit fill Event-B coverage"@en .
+
+utf8:EventB-decode-clear a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject utf8:UnicodeScalarValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#UnicodeScalarValue; class: Transition; claim: a well-formed sequence, then an accumulator whose bits are clear. The formula is rejected: this family's Event-B fragment has no integer operators. The well-formed guard of this algorithm is the enabling condition of the acceptance machine, which does not compute the accumulator."@en ;
+    rdfs:label "decode clear Event-B coverage"@en .
+
+utf8:EventB-decode-mark a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject utf8:Utf8Character ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#Utf8Character; class: Transition; claim: the sequence length, then the payload bit positions of that length. The formula is rejected: this family's Event-B fragment has no bit operators. The positions are the syntax shape, which is not a phase."@en ;
+    rdfs:label "decode bit marks Event-B coverage"@en .
+
+utf8:EventB-decode-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject utf8:UnicodeScalarValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#UnicodeScalarValue; class: Transition; claim: a well-formed sequence, then the character number assembled from its payload bits. The formula is rejected: this family's Event-B fragment has no bit or integer operators. The acceptance machine records that a character was taken and does not name which scalar."@en ;
+    rdfs:label "decode character number Event-B coverage"@en .
+
+utf8:EventB-repertoire a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. Which characters each edition of ISO/IEC 10646 and Unicode assigned is the repertoire of those cited standards. The closure of https://hiltonroscoe.com/ns/gufo/utf8#well-formedness does not declare that repertoire."@en ;
+    rdfs:label "repertoire Event-B coverage"@en .
+
+utf8:EventB-bom-octets a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:ByteOrderMark ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#ByteOrderMark; class: Classification; claim: functional utf8:hexOctets. In this encoding form U+FEFF is the three octets EF BB BF. That identity is part of the character, and the reading situations stay distinct from it."@en ;
+    rdfs:label "BOM octets Event-B coverage"@en .
+
+utf8:EventB-readings-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:SignatureReading ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#SignatureReading; class: Classification; claim: disjoint utf8:ZeroWidthReading. The two readings of one occurrence are disjoint situation types. The reading machine does not merge them into one carrier."@en ;
+    rdfs:label "reading disjointness Event-B coverage"@en .
+
+utf8:EventB-feoff-rule a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:NonInitialFeoffRule ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#NonInitialFeoffRule; class: Classification; claim: subclass markup:Constraint. The non-initial rule is one constraint at requirement level must. The reading events are the machine. This row does not reclassify the constraint as an event."@en ;
+    rdfs:label "non-initial rule Event-B coverage"@en .
+
+utf8:EventB-initial-may a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject utf8:ByteOrderMark ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#ByteOrderMark; class: Undetermined; claim: unresolved. An initial U+FEFF may be read as zero-width and is not always a signature. The edition names both readings and does not choose."@en ;
+    rdfs:label "initial FEFF Event-B coverage"@en .
+
+utf8:EventB-strip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject utf8:ByteOrderMark ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#ByteOrderMark; class: Undetermined; claim: unresolved. For a signature, the memo recommends avoiding a strip, ignoring the character when that suffices, and stripping only when necessary. Those are three after-states and the edition does not choose one."@en ;
+    rdfs:label "signature stripping Event-B coverage"@en .
+
+utf8:EventB-word-joiner a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject utf8:ByteOrderMark ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#ByteOrderMark; class: Undetermined; claim: unresolved. The memo reports a Unicode recommendation to prefer another character for word joining. It does not require that choice, and it does not state an after-state of this encoding."@en ;
+    rdfs:label "word joiner Event-B coverage"@en .
+
+utf8:EventB-protocol-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.protocols" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. A protocol should forbid a signature for some elements and should not forbid it for others. The memo does not choose which, and the closure has no closed set of protocols."@en ;
+    rdfs:label "protocol choice Event-B coverage"@en .
+
+utf8:EventB-protocol-prepared a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.protocols" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. When a protocol does not forbid a signature, an implementation should be prepared to identify the encoding and to strip or ignore the signature. The edition does not choose one of those reactions."@en ;
+    rdfs:label "signature handling Event-B coverage"@en .
+
+utf8:EventB-examples a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:Utf8Character ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#Utf8Character; class: Classification; claim: functional utf8:encodes. The clause 7 strings are examples of that link. An example is not a law about every character number, and the conversion procedure stays recorded."@en ;
+    rdfs:label "examples Event-B coverage"@en .
+
+utf8:EventB-text-media a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:Utf8 ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#Utf8; class: Classification; claim: the encoding form is suitable for a MIME content type under the text top-level type. That suitability is a property of the form. It is not a phase."@en ;
+    rdfs:label "text media type Event-B coverage"@en .
+
+utf8:EventB-charset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8" ;
+    ebcov:clauseNumber "9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject utf8:Utf8 ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#Utf8; class: Classification; claim: functional utf8:charsetLabel. The MIME charset parameter value is UTF-8, and the label carries no version of the repertoire. The IANA registry points at this memo and does not add an octet rule."@en ;
+    rdfs:label "charset label Event-B coverage"@en .
+
+utf8:EventB-label-version a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "8" ;
+    ebcov:status "recorded" ;
+    ebcov:subject utf8:Utf8 ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#Utf8; class: Undetermined; claim: unresolved. If a later edition of the character repertoire changes incompatibly, the label stays with the previous version until the IETF decides otherwise. The edition does not choose that later after-state."@en ;
+    rdfs:label "label version Event-B coverage"@en .
+
+utf8:EventB-normalization a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "10" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. Canonical equivalence is UAX #15, a citation. The closure of https://hiltonroscoe.com/ns/gufo/utf8#well-formedness does not import a normalization ontology, and this repository does not compute the forms."@en ;
+    rdfs:label "normalization Event-B coverage"@en .

@@ -1,0 +1,90 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+
+# Acceptance of a well-formed sequence, and the refusal of an ill-formed one.
+# Not part of the reasoned ontology. The well-formedness module does not
+# import this document or the vocabulary. The vocabulary is
+# https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/utf8#invalid-sequence-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "RFC 3629 invalid-sequence Event-B coverage"@en ;
+    rdfs:comment "The clause 3 prohibition on accepting an ill-formed sequence. The development is eventb/invalid-sequence/."@en .
+
+utf8:EventB-octet-sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "context" ;
+    ebcov:subject utf8:OctetSequence ;
+    ebcov:rodinComponent "Utf8Acceptance.buc" ;
+    ebcov:rodinElement "OctetSequence" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#OctetSequence; class: Transition; claim: the sequence parameter is drawn from this set. Carrier set of the octet sequences a decoder is offered. The disjoint union of well-formed and ill-formed sequences stays in the well-formedness module."@en ;
+    rdfs:label "octet sequence Event-B coverage"@en .
+
+utf8:EventB-well-formed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:subject utf8:WellFormedUtf8Sequence ;
+    ebcov:rodinComponent "Utf8Acceptance.buc" ;
+    ebcov:rodinElement "wellFormed" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#WellFormedUtf8Sequence; class: Transition; claim: seq∈wellFormed. Subset of octet sequences the syntax admits. The clause 4 shape stays SHACL, and the ill-formed subclasses are not members of this constant."@en ;
+    rdfs:label "well-formed subset Event-B coverage"@en .
+
+utf8:EventB-acceptance-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Utf8Acceptance.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or accepted. Enumerated machine state. Not a gUFO class."@en ;
+    rdfs:label "acceptance phase Event-B coverage"@en .
+
+utf8:EventB-accept a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "10" ;
+    ebcov:clauseNumber "12" ;
+    ebcov:status "machine" ;
+    ebcov:subject utf8:OctetSequence ;
+    ebcov:rodinComponent "SequenceAcceptance.bum" ;
+    ebcov:rodinElement "accept" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "seq∈OctetSequence" ;
+    ebcov:guard "seq∈wellFormed" ;
+    ebcov:action "phase ≔ accepted" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#OctetSequence; class: Transition; claim: phase=pending and seq∈wellFormed, then phase ≔ accepted. A decoder may accept a sequence as a character only while it is well-formed. An ill-formed sequence has no accepting event. Clauses 10 and 12 restate the same prohibition. The character number produced from the bits is a separate sentence, and utf8:InvalidSequenceRejection stays a constraint."@en ;
+    rdfs:label "accept Event-B coverage"@en .
+
+utf8:EventB-accept-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "10" ;
+    ebcov:clauseNumber "12" ;
+    ebcov:status "refinement" ;
+    ebcov:subject utf8:OctetSequence ;
+    ebcov:rodinComponent "SequenceAcceptance_flag.bum" ;
+    ebcov:rodinElement "accept" ;
+    ebcov:refines "accept" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "seq∈OctetSequence" ;
+    ebcov:guard "seq∈wellFormed" ;
+    ebcov:action "phase ≔ accepted" ;
+    ebcov:action "tookCharacter ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#OctetSequence; class: Transition; claim: phase=pending and seq∈wellFormed, then phase ≔ accepted and tookCharacter ≔ TRUE. The concrete acceptance records that a character was taken. The well-formed guard is not weakened."@en ;
+    rdfs:label "accept refinement Event-B coverage"@en .
+
+utf8:EventB-accept-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject utf8:OctetSequence ;
+    ebcov:rodinComponent "SequenceAcceptance_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/utf8#OctetSequence; class: Transition; claim: phase=accepted exactly when tookCharacter is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "acceptance gluing invariant"@en .
+
+utf8:EventB-took-character a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SequenceAcceptance_flag.bum" ;
+    ebcov:rodinElement "tookCharacter" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: tookCharacter records a completed acceptance. The flag is machine state. It is not a second character class, and utf8:encodes stays the functional link."@en ;
+    rdfs:label "tookCharacter flag Event-B coverage"@en .

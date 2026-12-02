@@ -1,0 +1,18 @@
+context Utf8Feoff /* Shallow context for RFC 3629 clause 6. Reading and Position are machine state. They are not gUFO classes and they are not an enumeration of the two situation types. Those situation types stay disjoint in the well-formedness module. */
+
+sets
+  Reading /* Unread, zero-width, or signature. Not an OWL enumeration. */
+  Position /* The first character of a stream, or a later character. */
+
+constants
+  unread
+  zeroWidth
+  signature
+  initial
+  later
+
+axioms
+  @readings partition(Reading,{unread},{zeroWidth},{signature}) /* The two readings the memo names, plus the state before either is chosen. */
+  @positions partition(Position,{initial},{later}) /* Beginning of a stream, or any later position. */
+
+end
