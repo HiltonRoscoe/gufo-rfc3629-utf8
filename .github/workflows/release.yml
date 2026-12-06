@@ -9,12 +9,12 @@ permissions:
 
 jobs:
   release:
-    uses: HiltonRoscoe/gufo-ci/.github/workflows/release.yml@bf2b29defb35ec6a87e5f2df92e0406371bfc2c7
+    uses: HiltonRoscoe/gufo-ci/.github/workflows/release.yml@d7f5eca37cd4bac5a5db4045787d83e4f66cf796
     secrets:
       gufo-token: ${{ secrets.GUFO_TOKEN }}
   rodin-save:
     needs: release
-    uses: HiltonRoscoe/gufo-ci/.github/workflows/eventb.yml@bf2b29defb35ec6a87e5f2df92e0406371bfc2c7
+    uses: HiltonRoscoe/gufo-ci/.github/workflows/eventb.yml@d7f5eca37cd4bac5a5db4045787d83e4f66cf796
     with:
       attach: true
       release-tag: ${{ needs.release.outputs.release-tag }}
