@@ -1,0 +1,35 @@
+machine SequenceAcceptance_flag /* Superposition refinement. phase is retained. tookCharacter records that a character was accepted. The gluing invariant is phase = accepted exactly when tookCharacter is TRUE. The well-formed guard is unchanged. */
+
+refines SequenceAcceptance
+
+sees Utf8Acceptance
+
+variables
+  phase /* Retained from SequenceAcceptance. */
+  tookCharacter /* A character was accepted. Not a second class beside a UTF-8 character. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_took tookCharacter∈BOOL
+  @glue phase=accepted⇔tookCharacter=TRUE /* Gluing invariant. Accepted is exactly a completed acceptance. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_took tookCharacter ≔ FALSE
+  end
+
+  event accept /* Same well-formed guard as the abstract event, and record the acceptance. */
+  refines accept
+  any seq
+  where
+  @grd_phase phase=pending
+  @grd_seq seq∈OctetSequence
+  @grd_well seq∈wellFormed
+  then
+  @act_phase phase ≔ accepted
+  @act_took tookCharacter ≔ TRUE
+  end
+
+end

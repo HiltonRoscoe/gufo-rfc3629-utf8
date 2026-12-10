@@ -1,0 +1,24 @@
+machine FeoffReading /* Abstract machine for a determined reading of U+FEFF. interpret sets that reading to zero-width. The concrete machine states the two conditions under which clause 6 requires that result. The initial character whose protocol leaves the reading open is not an event. */
+
+sees Utf8Feoff
+
+variables
+  reading /* Which reading of one U+FEFF occurrence holds. */
+
+invariants
+  @typing_reading reading∈Reading
+
+events
+  event INITIALISATION
+  then
+  @init_reading reading ≔ unread
+  end
+
+  event interpret /* A determined reading is the zero-width reading, not the signature. */
+  where
+  @grd_reading reading=unread
+  then
+  @act_reading reading ≔ zeroWidth
+  end
+
+end

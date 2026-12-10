@@ -1,0 +1,27 @@
+machine SequenceAcceptance /* Abstract machine for RFC 3629 clause 3. accept takes a well-formed octet sequence as a character. No event accepts a sequence outside wellFormed. The character number the bits encode stays the functional link in the well-formedness module. */
+
+sees Utf8Acceptance
+
+variables
+  phase /* Whether a character has been accepted from the sequence. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event accept /* Accept a well-formed sequence as a character. Clause 3. An ill-formed sequence has no event. */
+  any seq
+  where
+  @grd_phase phase=pending
+  @grd_seq seq∈OctetSequence
+  @grd_well seq∈wellFormed
+  then
+  @act_phase phase ≔ accepted
+  end
+
+end

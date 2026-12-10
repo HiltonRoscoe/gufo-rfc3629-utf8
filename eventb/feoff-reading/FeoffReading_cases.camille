@@ -1,0 +1,47 @@
+machine FeoffReading_cases /* Clause 6 requires the zero-width reading in two states. interpret_later is a character that is not first. interpret_forbidden is a character whose protocol forbids a signature. The closure declares no protocol class, so that condition is a boolean parameter. Neither event selects the signature reading. */
+
+refines FeoffReading
+
+sees Utf8Feoff
+
+variables
+  reading /* Retained from FeoffReading. */
+  asZeroWidth /* The occurrence was read as zero-width. Not a second situation class. */
+
+invariants
+  @typing_reading reading∈Reading
+  @typing_flag asZeroWidth∈BOOL
+  @glue reading=zeroWidth⇔asZeroWidth=TRUE /* Gluing invariant. The zero-width phase is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_reading reading ≔ unread
+  @init_flag asZeroWidth ≔ FALSE
+  end
+
+  event interpret_later /* A U+FEFF that is not the first character is zero-width, not a signature. Clause 6. */
+  refines interpret
+  any pos
+  where
+  @grd_reading reading=unread
+  @grd_pos pos∈Position
+  @grd_later pos=later
+  then
+  @act_reading reading ≔ zeroWidth
+  @act_flag asZeroWidth ≔ TRUE
+  end
+
+  event interpret_forbidden /* When a protocol forbids a signature, an initial U+FEFF is zero-width. Clause 6. */
+  refines interpret
+  any protocolForbids
+  where
+  @grd_reading reading=unread
+  @grd_protocol protocolForbids∈BOOL
+  @grd_forbids protocolForbids=TRUE
+  then
+  @act_reading reading ≔ zeroWidth
+  @act_flag asZeroWidth ≔ TRUE
+  end
+
+end

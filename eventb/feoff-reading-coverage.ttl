@@ -1,0 +1,84 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+
+# Determined readings of U+FEFF. Not part of the reasoned ontology.
+# The well-formedness module does not import this document or the vocabulary.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/utf8#feoff-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "RFC 3629 U+FEFF reading Event-B coverage"@en ;
+    rdfs:comment "The clause 6 readings that have one after-state. The development is eventb/feoff-reading/."@en .
+
+utf8:EventB-reading a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Utf8Feoff.buc" ;
+    ebcov:rodinElement "Reading" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: reading is unread, zeroWidth, or signature. Machine state for the reading of one U+FEFF. The constants are not the situation individuals. utf8:SignatureReading and utf8:ZeroWidthReading stay disjoint situation types."@en ;
+    rdfs:label "FEFF reading Event-B coverage"@en .
+
+utf8:EventB-position a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "Utf8Feoff.buc" ;
+    ebcov:rodinElement "Position" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: position is initial or later. Machine state for where the character sits in the stream. Not a gUFO class."@en ;
+    rdfs:label "FEFF position Event-B coverage"@en .
+
+utf8:EventB-interpret a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "FeoffReading.bum" ;
+    ebcov:rodinElement "interpret" ;
+    ebcov:guard "reading=unread" ;
+    ebcov:action "reading ≔ zeroWidth" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: reading=unread, then reading ≔ zeroWidth. A determined reading of U+FEFF is the zero-width reading. The two conditions that determine it are the concrete events. The octet identity of U+FEFF stays utf8:ByteOrderMark."@en ;
+    rdfs:label "interpret Event-B coverage"@en .
+
+utf8:EventB-interpret-later a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FeoffReading_cases.bum" ;
+    ebcov:rodinElement "interpret_later" ;
+    ebcov:refines "interpret" ;
+    ebcov:guard "reading=unread" ;
+    ebcov:guard "pos∈Position" ;
+    ebcov:guard "pos=later" ;
+    ebcov:action "reading ≔ zeroWidth" ;
+    ebcov:action "asZeroWidth ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: the character is not first, then reading ≔ zeroWidth. A U+FEFF after the first character is read as a zero-width no-break space and is not read as a signature. utf8:NonInitialFeoffRule stays a constraint."@en ;
+    rdfs:label "non-initial FEFF Event-B coverage"@en .
+
+utf8:EventB-interpret-forbidden a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.protocols" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FeoffReading_cases.bum" ;
+    ebcov:rodinElement "interpret_forbidden" ;
+    ebcov:refines "interpret" ;
+    ebcov:guard "reading=unread" ;
+    ebcov:guard "protocolForbids∈BOOL" ;
+    ebcov:guard "protocolForbids=TRUE" ;
+    ebcov:action "reading ≔ zeroWidth" ;
+    ebcov:action "asZeroWidth ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: the protocol forbids a signature, then reading ≔ zeroWidth. When a protocol forbids a signature, an initial U+FEFF is read as zero-width. The closure declares no protocol class, so the condition is a boolean parameter and not a carrier set."@en ;
+    rdfs:label "forbidden-signature FEFF Event-B coverage"@en .
+
+utf8:EventB-feoff-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FeoffReading_cases.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: reading=zeroWidth exactly when asZeroWidth is TRUE. reading is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "FEFF gluing invariant"@en .
+
+utf8:EventB-as-zero-width a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FeoffReading_cases.bum" ;
+    ebcov:rodinElement "asZeroWidth" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: asZeroWidth records the zero-width reading. The flag is machine state. It does not merge utf8:ZeroWidthReading with utf8:SignatureReading."@en ;
+    rdfs:label "asZeroWidth flag Event-B coverage"@en .
