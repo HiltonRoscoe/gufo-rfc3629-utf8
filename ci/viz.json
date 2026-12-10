@@ -1,0 +1,7 @@
+{
+  "title": "gufo-rfc3629-utf8",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "well-formedness": "well-formedness.ttl"
+  }
+}
